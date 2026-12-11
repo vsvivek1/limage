@@ -17,7 +17,8 @@ pass in CI.
 | FORMAT_SCHEMA.json (JSON Schema 2020-12) | Draft, tested against examples |
 | SECURITY.md | Draft |
 | DEVELOPMENT_ROADMAP.md | This file |
-| `spec/examples/` (4 valid, 16 invalid manifests) | Seed of the conformance corpus |
+| Multi-image scenes (`scenes`, `goToScene`) — library use case | Draft, in spec, schema and examples |
+| `spec/examples/` (5 valid, 23 invalid manifests) | Seed of the conformance corpus |
 | `tools/check_manifest.py` + tests | Manifest-level checker only (no ZIP) |
 
 Exit criteria: owner reviews and answers the open questions below.
@@ -44,7 +45,8 @@ Exit criteria: owner reviews and answers the open questions below.
 
 - Flutter `limg_renderer` + `limg_viewer` (desktop first): zoom/pan, normal
   and interactive modes, tooltips, keyboard traversal, screen-reader
-  semantics, link confirmation sheet, corrupt-file messages.
+  semantics, link confirmation sheet, corrupt-file messages, scene
+  navigation (back, home, breadcrumbs) with lazy image decoding.
 - TypeScript `@limg/core` + `@limg/viewer`: `LIMG.open`, `LIMG.render`,
   `LIMG.getLinks`; local file and URL loading; offline after load.
 - Both implementations pass the same conformance corpus.
@@ -57,11 +59,15 @@ Exit criteria: owner reviews and answers the open questions below.
   delete, duplicate, copy/paste, layer order, multi-select.
 - Command-pattern undo/redo; properties panel; link validation; preview and
   "test link" mode; save as `.limg`.
+- Scenes: add/remove/reorder scenes, link a region to a scene, warn about
+  unreachable scenes.
 
 ## Milestone 5 — Exporters
 
 - JPG/PNG (image only), SVG, HTML (offline, CSP), image-map HTML,
   interactive PDF (Rect + QuadPoints), QR-annotated raster (`limg.qr`).
+- Multi-scene exports: HTML sections with anchors, PDF pages with GoTo
+  links, one SVG per scene.
 - Coordinate-fidelity tests per format; documented lossiness (e.g. curves in
   image maps become polygons).
 

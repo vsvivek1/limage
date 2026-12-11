@@ -48,6 +48,17 @@ class Examples(unittest.TestCase):
         self.assertIn("W001", codes)
         self.assertIn("W006", codes)
 
+    def test_scene_cycles_allowed_and_all_reachable(self):
+        results = check_text((EXAMPLES / "valid" / "library-scenes.json").read_text())
+        self.assertEqual([r for r in results if r[0] in ("E034", "W007")], [])
+
+    def test_unreachable_scene_warns(self):
+        m = json.loads((EXAMPLES / "valid" / "library-scenes.json").read_text())
+        m["regions"] = [r for r in m["regions"] if r["id"] != "shelfB"]
+        codes = [c for c, _ in check_text(json.dumps(m))]
+        self.assertIn("W007", codes)
+        self.assertFalse([c for c in codes if c.startswith("E")])
+
 
 if __name__ == "__main__":
     unittest.main()

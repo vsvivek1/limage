@@ -180,6 +180,25 @@ Define LIMG as a profile of SVG (or a single HTML file).
   transform. Hit testing runs in normalised space on the inverse transform.
 - Z-order: later regions in the array are on top; the topmost hit wins.
 
+### 5.1 Scenes (multiple images)
+
+- A file can hold several images as **scenes** (SPECIFICATION.md §6A). The
+  top-level image is scene `main`; `goToScene` regions link scenes into a
+  graph, e.g. library floor plan → shelf → book cover and details.
+- Data model: `LimgDocument` holds a map `sceneId → Scene(image, regions)`;
+  the main scene is just the entry with id `main`. Hit testing and rendering
+  work per scene, so no other module changes.
+- Viewer state: current scene + a bounded history stack (≤ 100) for back
+  navigation; "home" returns to `main`; breadcrumbs use scene titles.
+- Memory: scene images decode lazily on navigation, with a small LRU cache
+  of decoded images (current, previous, and optionally the scenes linked from
+  the current one). The total-pixel limit (500 MP) bounds the worst case.
+- Editor (Milestone 4): a scene list panel, "link region to scene" picker,
+  and a graph view showing unreachable scenes.
+- Exports (Milestone 5): HTML = one page section per scene with internal
+  anchors; PDF = one page per scene with internal GoTo links; SVG and image
+  maps = one file per scene; JPG/PNG = main scene only.
+
 ## 6. Versioning and extensions
 
 - `version` is `MAJOR.MINOR`. A reader for major `N` must open any `N.x` file.

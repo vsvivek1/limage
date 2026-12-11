@@ -14,7 +14,10 @@ when, they appear in all capitals.
 
 A LIMG file packages **one primary raster image** together with a
 **declarative interactive layer**: regions of the image, each with an
-accessible title and an optional action such as opening a URL. The format is
+accessible title and an optional action such as opening a URL. A file MAY
+also hold further images as **scenes** (§6A) that regions link to, so one
+offline file can describe, for example, a whole library: building → shelf →
+book. The format is
 designed to be implementable in any language from this document and
 `FORMAT_SCHEMA.json` alone.
 
@@ -109,7 +112,7 @@ Every entry name MUST:
 |---|---|---|
 | `mimetype` | REQUIRED | Identification (§4.2) |
 | `manifest.json` | REQUIRED | Manifest (§5) |
-| `image/` | REQUIRED prefix for the primary image and thumbnail | e.g. `image/original.jpg`, `image/thumbnail.jpg` |
+| `image/` | REQUIRED prefix for the primary image, scene images and thumbnail | e.g. `image/original.jpg`, `image/thumbnail.jpg` |
 | `assets/` | OPTIONAL prefix | Icons (`assets/icons/`), media (`assets/media/`), other |
 | `metadata/` | OPTIONAL prefix | Verbatim external metadata (e.g. `metadata/xmp.xml`) |
 | `META-INF/` | Reserved | Signatures (`limg.signature` extension, §9.3) |
@@ -144,6 +147,7 @@ unreferenced entries.
 | `version` | string `MAJOR.MINOR` | REQUIRED | Spec version the file was written for, e.g. `"1.0"`. |
 | `image` | Image | REQUIRED | Primary image (§5.3). |
 | `regions` | Region[] | REQUIRED | Interactive regions (§6); may be empty. |
+| `scenes` | Scene[] | OPTIONAL | Additional images with their own regions (§6A). |
 | `thumbnail` | ImageRef | OPTIONAL | Preview image, longest side ≤ 512 px. |
 | `assets` | Asset[] | OPTIONAL | Embedded icons, media, other files (§5.4). |
 | `metadata` | Metadata | OPTIONAL | Descriptive metadata (§5.5). |
@@ -203,7 +207,7 @@ truth. The `metadata/` folder holds verbatim copies of external metadata
 
 | Property | Type | Req. | Description |
 |---|---|---|---|
-| `id` | identifier `^[A-Za-z][A-Za-z0-9_-]{0,63}$` | REQUIRED | Unique among regions. |
+| `id` | identifier `^[A-Za-z][A-Za-z0-9_-]{0,63}$` | REQUIRED | Unique among all regions of the file, across all scenes. |
 | `title` | string 1–200 | REQUIRED | Accessible name; shown in link confirmation and region lists. |
 | `description` | string ≤ 2000 | OPTIONAL | Longer text; shown by `showInfo`. |
 | `tooltip` | string ≤ 500 | OPTIONAL | Shown on hover/long-press. Defaults to `title`. |
@@ -271,6 +275,52 @@ testing. Control points MUST lie in `[0,1]`.
 Style is advisory; viewers MAY override it for accessibility (e.g. high
 contrast).
 
+## 6A. Scenes (multiple images)
+
+### 6A.1 Model
+
+- The top-level `image` and `regions` form the **main scene**. Its id is the
+  reserved value `main`. Every file has it; single-image files need nothing
+  else.
+- `scenes` lists further scenes. Each has its own image and regions, and
+  its own coordinate space (§6.2 applies to each scene's image separately).
+- Regions move between scenes with the `goToScene` action (§8).
+- Example: `main` = library floor plan; tap a shelf → scene `shelf-a`; tap a
+  book → scene `book-moby-dick` (cover image + description), whose regions
+  may link back or out to a web page.
+
+### 6A.2 Scene object
+
+| Property | Type | Req. | Description |
+|---|---|---|---|
+| `id` | identifier | REQUIRED | Unique among scenes; MUST NOT be `main`. |
+| `title` | string 1–200 | REQUIRED | Accessible name; shown in navigation (breadcrumbs, back button). |
+| `description` | string ≤ 10000 | OPTIONAL | Text shown with the scene (e.g. book details). |
+| `image` | Image | REQUIRED | As §5.3; path under `image/`. |
+| `regions` | Region[] | REQUIRED | May be empty. |
+| `extensions` | object | OPTIONAL | Per-scene extension data. |
+
+Scenes MUST NOT nest; the structure is a flat list plus links between
+scenes, which form a directed graph.
+
+### 6A.3 Navigation rules
+
+1. A file always opens at `main`.
+2. Moving to another scene happens only on explicit user activation of a
+   `goToScene` region (§8.1). There is no automatic or timed navigation.
+3. Interactive Readers MUST offer "back" (to the previous scene) and "home"
+   (to `main`), by button, keyboard (Alt+Left / Backspace, Home) and the
+   platform back gesture.
+4. **Cycles are allowed** (book → back to shelf is normal). They are safe
+   because every step needs a user action. Readers MUST cap the history stack
+   (e.g. 100 entries, dropping the oldest) so cycling cannot grow memory.
+5. Every scene SHOULD be reachable from `main`; validators warn otherwise
+   (W007). Readers MAY also list all scenes in a navigation panel.
+6. Readers SHOULD decode scene images lazily (on navigation) and keep only a
+   bounded number decoded (e.g. current + previous + prefetched neighbours).
+7. A Basic Reader, or a reader that does not implement scenes, shows `main`
+   only and treats `goToScene` as `showInfo`.
+
 ## 7. Hit testing
 
 Hit testing is performed in **pixel space** of the stored image
@@ -293,6 +343,7 @@ Hit testing is performed in **pixel space** of the stored image
 |---|---|---|
 | `openUrl` | `url` (REQUIRED) | Open the URL in the system browser/handler after user confirmation (§8.1). |
 | `showInfo` | — | Show `title` and `description` in a panel. |
+| `goToScene` | `sceneId` (REQUIRED) | Show that scene (§6A). `sceneId` is `main` or the id of an entry in `scenes`. Never leaves the file and never uses the network. |
 | `none` | — | Informational region (same as omitting `action`). |
 | Extension types | name containing a `.` (e.g. `limg.media.play`) | Defined by extensions (§9). |
 
@@ -338,6 +389,7 @@ Hit testing is performed in **pixel space** of the stored image
 | Property | Ignore |
 | Shape | Use `bounds` rectangle |
 | Action type | `showInfo` |
+| Scenes (reader without scene support) | Show `main` only; `goToScene` behaves as `showInfo` |
 | Extension in `extensionsUsed` only | Ignore its data |
 | Extension in `extensionsRequired` | Show image only (non-interactive) and explain why |
 
@@ -371,8 +423,12 @@ MUST check them from header fields **before** decompressing or decoding.
 | Any single entry, uncompressed | 128 MiB |
 | DEFLATE ratio per entry | ≤ 100 : 1 (and actual output MUST be capped at the declared size) |
 | `manifest.json` uncompressed | 1 MiB |
-| Image width × height | ≤ 100,000,000 pixels; each side ≤ 65535 |
-| Regions | 1000 |
+| Image width × height | ≤ 100,000,000 pixels per image; each side ≤ 65535 |
+| Scenes (`scenes` entries, excluding `main`) | 256 |
+| Total pixels, all scene images together | ≤ 500,000,000 |
+| Regions per scene | 1000 |
+| Regions, whole file | 10000 |
+| Navigation history kept by a reader | ≤ 100 entries (recommended) |
 | Polygon points / path commands per region | 10000 |
 | Total points across all regions | 100000 |
 | Assets | 256 |
@@ -418,6 +474,9 @@ them. (W = warning, E = error.)
 | E031 | Geometry out of range or degenerate (zero area, `bounds` outside `[0,1]²`) |
 | E032 | `bounds` missing for non-rectangle shape, or does not contain the shape (tolerance 1e-6) |
 | E033 | `iconAssetId` does not reference an asset with role `icon` |
+| E034 | `goToScene` target does not exist |
+| E035 | Duplicate scene id, or a scene uses the reserved id `main` |
+| E036 | Two scenes (including `main`) use the same image path |
 | E040 | URL invalid, too long, disallowed scheme or contains userinfo |
 | E050 | `extensionsRequired` not a subset of `extensionsUsed` |
 | W001 | Unknown property ignored |
@@ -426,6 +485,8 @@ them. (W = warning, E = error.)
 | W004 | Region smaller than 1% of the image's shorter side in either dimension (hard to hit) |
 | W005 | `http` (not `https`) URL |
 | W006 | Extension used but not understood by this validator |
+| W007 | Scene not reachable from `main` |
+| W008 | `goToScene` points at the scene it is in |
 
 ## 12. Examples
 
@@ -458,6 +519,34 @@ them. (W = warning, E = error.)
 }
 ```
 
+### 12.1a Library with scenes (abridged; full file in `spec/examples/valid/library-scenes.json`)
+
+```json
+{
+  "format": "LIMG",
+  "version": "1.0",
+  "image": { "path": "image/floor-plan.jpg", "mime": "image/jpeg", "width": 3000, "height": 2000, "bytes": 1200000, "sha256": "…", "alt": "Library floor plan" },
+  "regions": [
+    { "id": "shelfA", "title": "Shelf A: Fiction", "shape": "rectangle",
+      "coordinates": { "x": 0.1, "y": 0.2, "width": 0.2, "height": 0.6 },
+      "action": { "type": "goToScene", "sceneId": "shelf-a" } }
+  ],
+  "scenes": [
+    { "id": "shelf-a", "title": "Shelf A: Fiction",
+      "image": { "path": "image/scenes/shelf-a.jpg", "…": "…" },
+      "regions": [
+        { "id": "mobyDick", "title": "Moby-Dick", "shape": "rectangle",
+          "coordinates": { "x": 0.05, "y": 0.1, "width": 0.04, "height": 0.3 },
+          "action": { "type": "goToScene", "sceneId": "book-moby-dick" } }
+      ] },
+    { "id": "book-moby-dick", "title": "Moby-Dick by Herman Melville",
+      "description": "1851 novel. Location: Shelf A, row 1.",
+      "image": { "path": "image/scenes/moby-dick-cover.jpg", "…": "…" },
+      "regions": [] }
+  ]
+}
+```
+
 More examples, valid and invalid, are in `spec/examples/`.
 
 ### 12.2 Container listing
@@ -468,6 +557,7 @@ meeting.limg
 ├── manifest.json             (second)
 ├── image/original.jpg        (STORED)
 ├── image/thumbnail.jpg       (STORED, optional)
+├── image/scenes/shelf-a.jpg  (STORED, optional, one per scene)
 ├── assets/icons/join.png     (optional)
 └── metadata/xmp.xml          (optional)
 ```

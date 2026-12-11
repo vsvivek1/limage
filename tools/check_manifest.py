@@ -2,7 +2,7 @@
 """Draft LIMG manifest checker (Milestone 1 spec tooling).
 
 Checks a manifest.json against FORMAT_SCHEMA.json plus the manifest-level
-semantic rules of SPECIFICATION.md section 11. It does NOT read .limg
+semantic rules of SPECIFICATION.md section 11, including scenes (section 6A). It does NOT read .limg
 containers, hashes or images; that is Milestone 2 work.
 
 Usage: python3 tools/check_manifest.py manifest.json [...]
@@ -41,6 +41,8 @@ def _schema_code(err) -> str:
     path = list(err.absolute_path)
     if path and path[-1] == "url":
         return "E040"
+    if len(path) == 3 and path[0] == "scenes" and path[2] == "id" and err.instance == "main":
+        return "E035"
     if err.validator == "required" and "'bounds'" in err.message:
         return "E032"
     return "E011"
@@ -103,14 +105,65 @@ def check(manifest: dict) -> list[tuple[str, str]]:
     if schema_errors:
         return out
 
-    width, height = manifest["image"]["width"], manifest["image"]["height"]
     assets = {a["id"]: a for a in manifest.get("assets", [])}
     if len(assets) != len(manifest.get("assets", [])):
         out.append(("E030", "duplicate asset id"))
 
+    # Scenes: "main" is the top-level image + regions.
+    scenes = [("main", "", manifest["image"], manifest["regions"])]
+    for j, sc in enumerate(manifest.get("scenes", [])):
+        scenes.append((sc["id"], f"/scenes/{j}", sc["image"], sc["regions"]))
+    scene_ids = [sid for sid, *_ in scenes]
+    if len(set(scene_ids)) != len(scene_ids):
+        out.append(("E035", "duplicate scene id"))
+    paths = [img["path"] for _, _, img, _ in scenes]
+    if len(set(paths)) != len(paths):
+        out.append(("E036", "two scenes share an image path"))
+    total_pixels = sum(img["width"] * img["height"] for _, _, img, _ in scenes)
+    if total_pixels > 500_000_000:
+        out.append(("E007", f"total pixels {total_pixels} exceed 500,000,000"))
+    for _, prefix, img, _ in scenes:
+        if img["width"] * img["height"] > 100_000_000:
+            out.append(("E007", f"{prefix}/image: more than 100,000,000 pixels"))
+    if sum(len(r) for *_, r in scenes) > 10000:
+        out.append(("E007", "more than 10000 regions in the file"))
+
+    links: dict[str, set[str]] = {sid: set() for sid in scene_ids}
     seen_ids: set[str] = set()
-    for i, region in enumerate(manifest["regions"]):
-        where = f"/regions/{i} ({region['id']})"
+    for scene_id, prefix, img, regions in scenes:
+        out.extend(_check_regions(scene_id, prefix, img, regions, assets, set(scene_ids), links, seen_ids))
+
+    reachable, todo = {"main"}, ["main"]
+    while todo:
+        for nxt in links.get(todo.pop(), ()):
+            if nxt not in reachable:
+                reachable.add(nxt)
+                todo.append(nxt)
+    for sid in scene_ids:
+        if sid not in reachable:
+            out.append(("W007", f"scene {sid!r} is not reachable from main"))
+
+    used = set(manifest.get("extensionsUsed", []))
+    required = set(manifest.get("extensionsRequired", []))
+    if not required <= used:
+        out.append(("E050", f"extensionsRequired not in extensionsUsed: {sorted(required - used)}"))
+    for ext_name in sorted(used):
+        out.append(("W006", f"extension {ext_name!r} not understood by this checker"))
+
+    if "alt" not in manifest["image"]:
+        out.append(("W002", "image.alt missing"))
+    known_top = set(SCHEMA["properties"])
+    for key in manifest:
+        if key not in known_top:
+            out.append(("W001", f"unknown property {key!r} ignored"))
+    return out
+
+
+def _check_regions(scene_id, prefix, img, regions, assets, scene_ids, links, seen_ids):
+    out: list[tuple[str, str]] = []
+    width, height = img["width"], img["height"]
+    for i, region in enumerate(regions):
+        where = f"{prefix}/regions/{i} ({region['id']})"
         if region["id"] in seen_ids:
             out.append(("E030", f"{where}: duplicate region id"))
         seen_ids.add(region["id"])
@@ -138,25 +191,19 @@ def check(manifest: dict) -> list[tuple[str, str]]:
         if icon is not None and assets.get(icon, {}).get("role") != "icon":
             out.append(("E033", f"{where}: iconAssetId {icon!r} is not an icon asset"))
 
-        url = region.get("action", {}).get("url", "")
+        action = region.get("action", {})
+        if action.get("type") == "goToScene":
+            target = action["sceneId"]
+            if target not in scene_ids:
+                out.append(("E034", f"{where}: goToScene target {target!r} does not exist"))
+            elif target == scene_id:
+                out.append(("W008", f"{where}: goToScene points at its own scene"))
+            links[scene_id].add(target)
+        url = action.get("url", "")
         if url[:5].lower() == "http:":
             out.append(("W005", f"{where}: insecure http URL"))
         if region["shape"] not in KNOWN_SHAPES:
             out.append(("W006", f"{where}: unknown shape {region['shape']!r}, bounds used"))
-
-    used = set(manifest.get("extensionsUsed", []))
-    required = set(manifest.get("extensionsRequired", []))
-    if not required <= used:
-        out.append(("E050", f"extensionsRequired not in extensionsUsed: {sorted(required - used)}"))
-    for ext_name in sorted(used):
-        out.append(("W006", f"extension {ext_name!r} not understood by this checker"))
-
-    if "alt" not in manifest["image"]:
-        out.append(("W002", "image.alt missing"))
-    known_top = set(SCHEMA["properties"])
-    for key in manifest:
-        if key not in known_top:
-            out.append(("W001", f"unknown property {key!r} ignored"))
     return out
 
 

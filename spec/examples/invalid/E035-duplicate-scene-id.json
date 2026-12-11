@@ -1,0 +1,201 @@
+{
+  "format": "LIMG",
+  "version": "1.0",
+  "lang": "en",
+  "image": {
+    "path": "image/floor-plan.jpg",
+    "mime": "image/jpeg",
+    "width": 3000,
+    "height": 2000,
+    "bytes": 350000,
+    "sha256": "9f2c0e6a5b1d3c4e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6",
+    "alt": "Floor plan of the town library"
+  },
+  "metadata": {
+    "title": "Town library guide",
+    "created": "2026-12-11T15:00:00Z"
+  },
+  "regions": [
+    {
+      "id": "shelfA",
+      "title": "Shelf A: Fiction",
+      "shape": "rectangle",
+      "coordinates": {
+        "x": 0.1,
+        "y": 0.2,
+        "width": 0.2,
+        "height": 0.6
+      },
+      "action": {
+        "type": "goToScene",
+        "sceneId": "shelf-a"
+      }
+    },
+    {
+      "id": "shelfB",
+      "title": "Shelf B: Science",
+      "shape": "rectangle",
+      "coordinates": {
+        "x": 0.4,
+        "y": 0.2,
+        "width": 0.2,
+        "height": 0.6
+      },
+      "action": {
+        "type": "goToScene",
+        "sceneId": "shelf-b"
+      }
+    },
+    {
+      "id": "catalogue",
+      "title": "Online catalogue",
+      "shape": "rectangle",
+      "coordinates": {
+        "x": 0.75,
+        "y": 0.85,
+        "width": 0.2,
+        "height": 0.1
+      },
+      "action": {
+        "type": "openUrl",
+        "url": "https://library.example/catalogue"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "shelf-a",
+      "title": "Shelf A: Fiction",
+      "image": {
+        "path": "image/scenes/shelf-a.jpg",
+        "mime": "image/jpeg",
+        "width": 2400,
+        "height": 3200,
+        "bytes": 350000,
+        "sha256": "9f2c0e6a5b1d3c4e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6",
+        "alt": "Shelf A, five rows of fiction"
+      },
+      "regions": [
+        {
+          "id": "mobyDick",
+          "title": "Moby-Dick",
+          "shape": "rectangle",
+          "coordinates": {
+            "x": 0.05,
+            "y": 0.1,
+            "width": 0.04,
+            "height": 0.3
+          },
+          "action": {
+            "type": "goToScene",
+            "sceneId": "book-moby-dick"
+          }
+        },
+        {
+          "id": "homeA",
+          "title": "Back to floor plan",
+          "shape": "rectangle",
+          "coordinates": {
+            "x": 0.0,
+            "y": 0.95,
+            "width": 0.2,
+            "height": 0.05
+          },
+          "action": {
+            "type": "goToScene",
+            "sceneId": "main"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelf-a",
+      "title": "Shelf B: Science",
+      "image": {
+        "path": "image/scenes/shelf-b.jpg",
+        "mime": "image/jpeg",
+        "width": 2400,
+        "height": 3200,
+        "bytes": 350000,
+        "sha256": "9f2c0e6a5b1d3c4e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6"
+      },
+      "regions": [
+        {
+          "id": "origin",
+          "title": "On the Origin of Species",
+          "shape": "rectangle",
+          "coordinates": {
+            "x": 0.2,
+            "y": 0.1,
+            "width": 0.04,
+            "height": 0.3
+          },
+          "action": {
+            "type": "goToScene",
+            "sceneId": "book-origin"
+          }
+        }
+      ]
+    },
+    {
+      "id": "book-moby-dick",
+      "title": "Moby-Dick by Herman Melville",
+      "description": "1851 novel. Location: Shelf A, row 1. Two copies.",
+      "image": {
+        "path": "image/scenes/moby-dick-cover.jpg",
+        "mime": "image/jpeg",
+        "width": 800,
+        "height": 1200,
+        "bytes": 350000,
+        "sha256": "9f2c0e6a5b1d3c4e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6",
+        "alt": "Cover of Moby-Dick"
+      },
+      "regions": [
+        {
+          "id": "mdShelf",
+          "title": "Back to Shelf A",
+          "shape": "rectangle",
+          "coordinates": {
+            "x": 0,
+            "y": 0.9,
+            "width": 1,
+            "height": 0.1
+          },
+          "action": {
+            "type": "goToScene",
+            "sceneId": "shelf-a"
+          }
+        },
+        {
+          "id": "mdReserve",
+          "title": "Reserve this book",
+          "shape": "rectangle",
+          "coordinates": {
+            "x": 0.1,
+            "y": 0.75,
+            "width": 0.8,
+            "height": 0.1
+          },
+          "action": {
+            "type": "openUrl",
+            "url": "https://library.example/reserve/moby-dick"
+          }
+        }
+      ]
+    },
+    {
+      "id": "book-origin",
+      "title": "On the Origin of Species by Charles Darwin",
+      "description": "1859. Location: Shelf B, row 1.",
+      "image": {
+        "path": "image/scenes/origin-cover.jpg",
+        "mime": "image/jpeg",
+        "width": 800,
+        "height": 1200,
+        "bytes": 350000,
+        "sha256": "9f2c0e6a5b1d3c4e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6"
+      },
+      "regions": []
+    }
+  ]
+}

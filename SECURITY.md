@@ -74,6 +74,9 @@ problems.
 | T16 | **Resource exhaustion in hit testing / rendering** (100k-point polygons, deep paths) | Point/command limits; hit testing in O(n) per region with bounds pre-check | SPEC §10.1 |
 | T17 | **Export injection** (titles or URLs breaking out of generated HTML/SVG/PDF) | Exporters escape all text for the target context; HTML export sets a restrictive CSP (`default-src 'none'; img-src data:; style-src 'unsafe-inline'`) and contains no script unless the user opts into the interactive JS viewer; PDF export emits only `/URI` actions, never JavaScript or Launch actions | — |
 | T18 | **Polyglot files** (a file that is both a valid JPEG and a valid LIMG) | File must start with the ZIP local header and the `mimetype` entry; no prefixed/trailing data | SPEC §4.1–4.2 |
+| T20 | **Many/huge scenes** exhausting memory or decode time | ≤ 256 scenes, ≤ 100 MP per image, ≤ 500 MP in total, ≤ 10000 regions per file; lazy decoding with a bounded cache | SPEC §6A, §10 |
+| T21 | **Navigation loops / history growth** (scene cycles) | Cycles are allowed but every step needs a user action; no automatic navigation; history stack capped (≤ 100) | SPEC §6A.3 |
+| T22 | **Scene used to disguise a link** (a scene titled like a trusted site, then an `openUrl`) | Scene titles never replace the URL in the confirmation sheet; same URL rules on every scene | SPEC §8.1 |
 | T19 | **Denial of service on servers** | All limits are configurable downward; validators are streaming and bounded in memory; time limits recommended for server-side processing | SPEC §10 |
 
 ## 4. Safe link launching

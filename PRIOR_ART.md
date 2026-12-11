@@ -155,6 +155,9 @@ Anyone considering a patent filing must commission a professional search.
 - They are **hosted, proprietary, online-first**; content is viewed through
   the vendor's web player or embed code. Exports, where available, are
   HTML/iframe embeds rather than an open single-file format.
+- Several of these platforms also link images together (multi-scene
+  "tours"), and PDF does the same with internal GoTo links between pages.
+  LIMG scenes follow the same idea, offline and in an open format.
 - **Lesson:** the authoring UX is well understood; the gap is an open,
   offline, vendor-neutral file.
 

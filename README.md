@@ -1,8 +1,9 @@
 # LIMG — Linked Image
 
-An open, interactive image-container format: one raster image plus clickable
+An open, interactive image-container format: a raster image plus clickable
 regions, links, tooltips and metadata, in a single self-contained `.limg`
-file. Ordinary JPG/PNG viewers do **not** understand LIMG links; a LIMG
+file. A file can also hold several linked images ("scenes"), for example a
+library floor plan → a shelf → a book's cover and details. Ordinary JPG/PNG viewers do **not** understand LIMG links; a LIMG
 viewer or one of the exports (SVG, HTML, PDF) is needed.
 
 **Status:** Milestone 1 — research and draft specification. No application
