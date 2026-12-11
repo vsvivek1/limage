@@ -1,0 +1,110 @@
+{
+  "format": "LIMG",
+  "version": "1.0",
+  "lang": "en",
+  "generator": "hand-written example",
+  "image": {
+    "path": "image/card.png",
+    "mime": "image/png",
+    "width": 1050,
+    "height": 600,
+    "bytes": 210554,
+    "sha256": "9f2c0e6a5b1d3c4e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6",
+    "alt": "Business card for A. Example",
+    "encoding": {
+      "lossless": true
+    }
+  },
+  "thumbnail": {
+    "path": "image/thumbnail.jpg",
+    "mime": "image/jpeg",
+    "width": 512,
+    "height": 293,
+    "bytes": 20111,
+    "sha256": "0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9"
+  },
+  "assets": [
+    {
+      "id": "phoneIcon",
+      "path": "assets/icons/phone.png",
+      "mime": "image/png",
+      "bytes": 1200,
+      "sha256": "0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9",
+      "role": "icon"
+    }
+  ],
+  "metadata": {
+    "title": "Business card",
+    "author": {
+      "name": "A. Example",
+      "url": "https://example.com"
+    },
+    "created": "2026-12-11T10:00:00Z",
+    "license": "CC-BY-4.0",
+    "keywords": [
+      "card",
+      "contact"
+    ]
+  },
+  "regions": [
+    {
+      "id": "phone",
+      "title": "Call +1 555 0100",
+      "shape": "rectangle",
+      "coordinates": {
+        "x": 0.05,
+        "y": 0.6,
+        "width": 0.4,
+        "height": 0.08
+      },
+      "action": {
+        "type": "openUrl",
+        "url": "tel:+15550100"
+      },
+      "style": {
+        "indicator": "icon",
+        "iconAssetId": "phoneIcon"
+      }
+    },
+    {
+      "id": "email",
+      "title": "Email A. Example",
+      "shape": "rectangle",
+      "coordinates": {
+        "x": 0.05,
+        "y": 0.7,
+        "width": 0.4,
+        "height": 0.08
+      },
+      "action": {
+        "type": "openUrl",
+        "url": "mailto:a@example.com"
+      }
+    },
+    {
+      "id": "web",
+      "title": "Website",
+      "shape": "ellipse",
+      "coordinates": {
+        "cx": 0.75,
+        "cy": 0.5,
+        "rx": 0.15,
+        "ry": 0.1
+      },
+      "bounds": {
+        "x": 0.6,
+        "y": 0.4,
+        "width": 0.3,
+        "height": 0.2
+      },
+      "action": {
+        "type": "openUrl",
+        "url": "https://example.com/"
+      },
+      "style": {
+        "indicator": "outline",
+        "color": "#1E88E5CC"
+      }
+    }
+  ]
+}

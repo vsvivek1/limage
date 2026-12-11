@@ -1,0 +1,121 @@
+{
+  "format": "LIMG",
+  "version": "1.0",
+  "image": {
+    "path": "image/map.webp",
+    "mime": "image/webp",
+    "width": 4000,
+    "height": 3000,
+    "bytes": 900000,
+    "sha256": "9f2c0e6a5b1d3c4e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6"
+  },
+  "regions": [
+    {
+      "id": "pond",
+      "title": "Pond",
+      "description": "A small pond.",
+      "shape": "circle",
+      "coordinates": {
+        "cx": 0.5,
+        "cy": 0.5,
+        "r": 0.05
+      },
+      "bounds": {
+        "x": 0.45,
+        "y": 0.433333,
+        "width": 0.1,
+        "height": 0.133334
+      },
+      "action": {
+        "type": "showInfo"
+      }
+    },
+    {
+      "id": "park",
+      "title": "Park",
+      "shape": "polygon",
+      "coordinates": {
+        "points": [
+          [
+            0.1,
+            0.1
+          ],
+          [
+            0.3,
+            0.1
+          ],
+          [
+            0.2,
+            0.3
+          ]
+        ],
+        "fillRule": "evenodd"
+      },
+      "bounds": {
+        "x": 0.1,
+        "y": 0.1,
+        "width": 0.2,
+        "height": 0.2
+      }
+    },
+    {
+      "id": "river",
+      "title": "River",
+      "shape": "path",
+      "coordinates": {
+        "commands": [
+          [
+            "M",
+            0.6,
+            0.1
+          ],
+          [
+            "C",
+            0.7,
+            0.2,
+            0.8,
+            0.2,
+            0.9,
+            0.1
+          ],
+          [
+            "L",
+            0.9,
+            0.3
+          ],
+          [
+            "Q",
+            0.75,
+            0.35,
+            0.6,
+            0.3
+          ],
+          [
+            "Z"
+          ]
+        ]
+      },
+      "bounds": {
+        "x": 0.6,
+        "y": 0.1,
+        "width": 0.3,
+        "height": 0.25
+      },
+      "action": {
+        "type": "openUrl",
+        "url": "https://example.com/river"
+      }
+    },
+    {
+      "id": "label",
+      "title": "Informational label",
+      "shape": "rectangle",
+      "coordinates": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 0.05
+      }
+    }
+  ]
+}
