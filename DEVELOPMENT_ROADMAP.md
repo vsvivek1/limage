@@ -1,6 +1,25 @@
 # LIMG — Development Roadmap
 
-Status: Milestone 1 draft · Date: 2026-12-11
+Status: Milestone 1 draft, revised for a web-first plan · Date: 2026-12-11
+
+## Strategy: product first, format underneath
+
+A new file format only succeeds if people already want what it does. Nobody
+installs a viewer for a format they have never received. So LIMG is built
+in this order:
+
+1. **A free web creator and web viewer** that work in any browser, with
+   nothing to install.
+2. **One-click exports** to formats everyone can already open: HTML, PDF,
+   QR-code images (and later SVG and image-map HTML). This gives value on
+   day one, even when the receiver has never heard of LIMG.
+3. **Real users** (a few schools, shops and libraries) try it and tell us
+   what they actually need.
+4. Only then: native apps, file associations, more SDKs and a push for the
+   `.limg` format itself.
+
+The open specification still comes first and stays the source of truth, so
+the web tools write real, conforming `.limg` files from the start.
 
 Each milestone ends with: files created, architecture decisions, tests run
 with real results, known gaps, and **owner approval before the next
@@ -17,91 +36,94 @@ pass in CI.
 | FORMAT_SCHEMA.json (JSON Schema 2020-12) | Draft, tested against examples |
 | SECURITY.md | Draft |
 | DEVELOPMENT_ROADMAP.md | This file |
-| Multi-image scenes (`scenes`, `goToScene`) — library use case | Draft, in spec, schema and examples |
+| Multi-image scenes (`scenes`, `goToScene`): library use case | Draft, in spec, schema and examples |
 | `spec/examples/` (5 valid, 23 invalid manifests) | Seed of the conformance corpus |
 | `tools/check_manifest.py` + tests | Manifest-level checker only (no ZIP) |
 
 Exit criteria: owner reviews and answers the open questions below.
 
-## Milestone 2 — Reader, writer, validator, samples
+## Milestone 2 — TypeScript core library
 
-- `limg_container` (pure Dart): strict ZIP profile reader and writer.
-- `limg_core` (pure Dart): model, I-JSON parsing, schema + semantic
-  validation, hashes, hit testing, version/extension handling.
-- `limg-py` validator CLI (reuses `tools/check_manifest.py`) extended to full
-  containers — the second, independent implementation that keeps the spec
-  honest.
-- Conformance corpus v0: `conformance/valid/*.limg`,
-  `conformance/invalid/*.limg` with `expected.json` (error codes), including
-  ZIP differential cases (header mismatch, duplicate names, data descriptor,
-  prefixed data, overlapping entries, ZIP64, bombs).
-- Reference samples: meeting poster, business card, map, diagram.
+- `@limg/core` (TypeScript, runs in browsers and Node): strict ZIP profile
+  reader and writer, I-JSON parsing, schema and semantic validation, SHA-256
+  via WebCrypto, hit testing, scenes, version and extension handling.
+- Python validator (extends `tools/check_manifest.py` to full `.limg`
+  files): a second, independent implementation that keeps the spec honest.
+- Conformance corpus v0: `conformance/valid/*.limg` and
+  `conformance/invalid/*.limg` with expected error codes, including the ZIP
+  attack cases (header mismatch, duplicate names, data descriptors, prefixed
+  data, overlapping entries, ZIP64, bombs).
+- Sample files: meeting poster, business card, map, library with scenes.
 - Tests: unit, round-trip (create → save → open → edit → save → reopen),
-  hit-testing golden points, fuzzing smoke test.
-- CI: GitHub Actions running Dart and Python tests.
-- Risk: Dart SDK availability in the build environment; pin versions.
+  hit-testing golden points, fuzzing smoke test. CI runs on every push.
 
-## Milestone 3 — Viewers
+## Milestone 3 — Web viewer and web creator (MVP)
 
-- Flutter `limg_renderer` + `limg_viewer` (desktop first): zoom/pan, normal
-  and interactive modes, tooltips, keyboard traversal, screen-reader
-  semantics, link confirmation sheet, corrupt-file messages, scene
-  navigation (back, home, breadcrumbs) with lazy image decoding.
-- TypeScript `@limg/core` + `@limg/viewer`: `LIMG.open`, `LIMG.render`,
-  `LIMG.getLinks`; local file and URL loading; offline after load.
-- Both implementations pass the same conformance corpus.
-- Demo web page with sample files.
+- **Web viewer:** open a `.limg` from disk or a link; zoom and pan; normal
+  and interactive modes; tooltips; keyboard and screen-reader support; link
+  confirmation; scene navigation (back, home, breadcrumbs); works on phones;
+  works offline after first load (PWA).
+- **Web creator:** import JPG/PNG/WebP; draw rectangles, circles, polygons
+  and freeform shapes; move, resize, delete, duplicate, undo/redo; add links,
+  titles and descriptions; add scenes and link areas to them; preview and
+  test links; save as `.limg`.
+- **Embeddable viewer:** `LIMG.open(file)`, `LIMG.render(container, file)`,
+  `LIMG.getLinks(file)` for websites.
+- Everything runs in the browser. Files are not uploaded to any server.
+- Static hosting (e.g. GitHub Pages). No accounts in the MVP.
 
-## Milestone 4 — Creator and editor
+## Milestone 4 — One-click exports (in the browser)
 
-- Import JPG/PNG/WebP (orientation normalised, optional metadata stripping).
-- Tools: rectangle, circle/ellipse, polygon, freeform path; move, resize,
-  delete, duplicate, copy/paste, layer order, multi-select.
-- Command-pattern undo/redo; properties panel; link validation; preview and
-  "test link" mode; save as `.limg`.
-- Scenes: add/remove/reorder scenes, link a region to a scene, warn about
-  unreachable scenes.
+- HTML (single offline file with a strict CSP), PDF with clickable areas
+  (one page per scene), QR-code images (JPG/PNG with QR codes for chosen
+  links), plain JPG/PNG.
+- Then SVG and image-map HTML.
+- Tests that every export keeps coordinates and link targets accurate;
+  documented losses (e.g. curves become polygons in image maps).
 
-## Milestone 5 — Exporters
+## Milestone 5 — Pilot with real users
 
-- JPG/PNG (image only), SVG, HTML (offline, CSP), image-map HTML,
-  interactive PDF (Rect + QuadPoints), QR-annotated raster (`limg.qr`).
-- Multi-scene exports: HTML sections with anchors, PDF pages with GoTo
-  links, one SVG per scene.
-- Coordinate-fidelity tests per format; documented lossiness (e.g. curves in
-  image maps become polygons).
+- Recruit 3–5 pilot groups: e.g. a school (interactive diagrams), a shop
+  (catalogue or poster with buy links), a library (floor plan → shelf → book).
+- Watch them create and share real files. Measure: time to make a first
+  file, which exports they use, whether receivers can open what they get,
+  what confused them.
+- Decide from evidence: spec changes, which exports matter most, whether the
+  `.limg` file itself is used or people mostly share exports.
+- Output: pilot report and a list of spec changes for 1.0 Candidate.
 
-## Milestone 6 — Platform integration
+## Milestone 6 — Native apps (only if pilots justify them)
 
-- Windows ProgID/installer association; macOS UTI + document types (Quick
-  Look as stretch); Linux shared-MIME-info + desktop entry; Android intent
-  filters (VIEW, SEND) with content-URI handling.
+- Flutter apps for Android, Windows, macOS and Linux, using a pure-Dart core
+  (`limg_container`, `limg_core`) that passes the same conformance corpus.
+- Viewer first, creator second.
 
-## Milestone 7 — SDKs, docs, conformance
+## Milestone 7 — Platform integration
 
-- Publish JS/TS and Python SDKs (reader, writer, validator, export helpers).
-- API_REFERENCE.md, CONFORMANCE.md, VERSIONING.md, CONTRIBUTING.md.
-- Conformance suite v1 with a runner usable by third parties.
-- Later SDKs (Kotlin, Swift, C#) only after the spec reaches 1.0 final.
+- Windows ProgID and installer association; macOS UTI and document types
+  (Quick Look as a stretch goal); Linux shared-MIME-info and desktop entry;
+  Android intent filters (VIEW, SEND) with content-URI handling.
 
-## Milestone 8 — Release engineering
+## Milestone 8 — SDKs, docs, conformance, release
 
-- CI/CD: builds for Android (APK/AAB), Windows installer, macOS app (Intel
-  and Apple Silicon), Linux AppImage and DEB, web viewer.
-- Reproducible build instructions; signing; release notes.
+- Publish the JS/TS and Python SDKs; API_REFERENCE.md, CONFORMANCE.md,
+  VERSIONING.md, CONTRIBUTING.md; conformance runner for third parties.
+- Kotlin, Swift and C# SDKs only after the spec reaches 1.0 final.
+- Release builds and CI/CD for all platforms (APK/AAB, Windows installer,
+  macOS Intel and Apple Silicon, AppImage, DEB, web).
 - IANA media-type registration request once the spec is final.
 
 ## Open questions for the owner (needed before Milestone 2)
 
 1. **Coordinates 0–1** instead of the brief's 0–100? (Spec assumes 0–1.)
-2. **Media type:** `application/vnd.limg` (as briefed) or
+2. **Region model:** `regions[]` with an `action` object instead of the
+   brief's `links[]` with a bare `url`, so info, media and scene areas fit.
+   OK?
+3. **Media type:** `application/vnd.limg` (as briefed) or
    `application/vnd.limg+zip`?
-3. **Region model:** the spec uses `regions[]` with an `action` object
-   instead of the brief's `links[]` with a bare `url`, so non-link regions
-   (info, media) fit cleanly. OK?
 4. **Licence:** Apache-2.0 for code; Apache-2.0 or CC-BY-4.0 for spec text.
-5. **Milestone 2 lead language:** Dart core + Python validator (assumed), or
-   TypeScript first for the web?
+5. **Milestone 2 language:** this plan now assumes **TypeScript first**
+   (for the web tools), with Dart later for the apps. OK?
 6. **Schema `$id` domain:** `limg.org` is a placeholder; the project needs a
    domain or should use the GitHub URL.
 
@@ -109,8 +131,10 @@ Exit criteria: owner reviews and answers the open questions below.
 
 | Risk | Mitigation |
 |---|---|
-| Users expect `.limg` to open in ordinary photo apps | Clear messaging; thumbnails/Quick Look; exports; possible embedded profile later |
-| Two reference implementations drift | Shared conformance corpus is mandatory in CI for both |
-| ZIP libraries cannot enforce the strict profile | Write a small dedicated ZIP reader (central-directory parsing is ~300 lines) rather than trusting generic libraries |
-| Scope creep toward a document format | Keep core to image + regions + actions; everything else via extensions |
+| Nobody wants a new format | Exports give value without it; pilots test demand before native apps |
+| Receivers cannot open `.limg` files | Share exports (HTML/PDF/QR) or a web-viewer link; the viewer needs no install |
+| Users expect `.limg` to open in ordinary photo apps | Clear messaging; thumbnails/Quick Look later; possible embedded profile |
+| Web and native implementations drift | Shared conformance corpus is mandatory in CI for both |
+| ZIP libraries cannot enforce the strict profile | Write a small dedicated ZIP reader (~300 lines) rather than trusting generic libraries |
+| Scope creep toward a document format | Keep core to images + regions + actions + scenes; everything else via extensions |
 | MIME type stays unregistered | Content sniffing; register after 1.0 final |

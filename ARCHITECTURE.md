@@ -193,9 +193,9 @@ Define LIMG as a profile of SVG (or a single HTML file).
 - Memory: scene images decode lazily on navigation, with a small LRU cache
   of decoded images (current, previous, and optionally the scenes linked from
   the current one). The total-pixel limit (500 MP) bounds the worst case.
-- Editor (Milestone 4): a scene list panel, "link region to scene" picker,
+- Creator (Milestone 3, web): a scene list panel, "link region to scene" picker,
   and a graph view showing unreachable scenes.
-- Exports (Milestone 5): HTML = one page section per scene with internal
+- Exports (Milestone 4): HTML = one page section per scene with internal
   anchors; PDF = one page per scene with internal GoTo links; SVG and image
   maps = one file per scene; JPG/PNG = main scene only.
 
@@ -223,7 +223,7 @@ Define LIMG as a profile of SVG (or a single HTML file).
   punycode if IDN) and asks for confirmation unless the user has opted out
   for that host.
 
-## 8. Platform integration (planned, Milestone 6)
+## 8. Platform integration (planned, Milestone 7)
 
 | Platform | Mechanism |
 |---|---|
@@ -252,4 +252,4 @@ Define LIMG as a profile of SVG (or a single HTML file).
    tools it is a ZIP).
 3. Licence: Apache-2.0 for code; Apache-2.0 or CC-BY-4.0 for the spec text.
 4. Which reference implementation leads in Milestone 2: Dart (apps first) or
-   TypeScript (web first). This roadmap assumes Dart + a Python validator.
+   TypeScript (web first). The roadmap now assumes TypeScript first (web viewer and creator), Dart later for native apps.
