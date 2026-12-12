@@ -1,6 +1,6 @@
 # LIMG — Development Roadmap
 
-Status: Milestone 1 done; Milestone 2 in review · Date: 2026-12-11
+Status: Milestones 1–2 done; Milestone 3 in review · Date: 2026-12-12
 
 ## Strategy: product first, format underneath
 
@@ -42,7 +42,7 @@ pass in CI.
 
 Exit criteria: owner reviews and answers the open questions below.
 
-## Milestone 2 — TypeScript core library (in review)
+## Milestone 2 — TypeScript core library (done, PR 2)
 
 Delivered in `packages/core` (`@limg/core`), `tools/limg_validate.py`,
 `conformance/` and `samples/`. See the PR for test results.
@@ -60,7 +60,14 @@ Delivered in `packages/core` (`@limg/core`), `tools/limg_validate.py`,
 - Tests: unit, round-trip (create → save → open → edit → save → reopen),
   hit-testing golden points, fuzzing smoke test. CI runs on every push.
 
-## Milestone 3 — Web viewer and web creator (MVP)
+## Milestone 3 — Web viewer and web creator (MVP, in review)
+
+Delivered in `packages/viewer` (`@limg/viewer`) and `apps/web`. Tested with
+unit tests (happy-dom) and Playwright browser tests (desktop and phone
+sizes, keyboard, offline, creator save checked by the Python validator).
+Not yet done: hosting (GitHub Pages), a standalone `limg-viewer.js` bundle
+for other sites, screen-reader testing with real assistive technology,
+Safari/Firefox runs.
 
 - **Web viewer:** open a `.limg` from disk or a link; zoom and pan; normal
   and interactive modes; tooltips; keyboard and screen-reader support; link

@@ -1,3 +1,5 @@
 node_modules/
 dist/
 src/format-schema.ts
+src/schema-validator.js
+src/schema-validator.d.ts

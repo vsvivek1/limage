@@ -6,8 +6,8 @@ file. A file can also hold several linked images ("scenes"), for example a
 library floor plan → a shelf → a book's cover and details. Ordinary JPG/PNG viewers do **not** understand LIMG links; a LIMG
 viewer or one of the exports (SVG, HTML, PDF) is needed.
 
-**Status:** Milestone 2: core library (TypeScript), Python validator and
-conformance corpus. No viewer or editor app yet.
+**Status:** Milestone 3: web viewer, web creator and embeddable viewer
+(MVP, runs entirely in the browser). Not hosted yet and not production-ready.
 
 ## Documents
 
@@ -26,6 +26,8 @@ conformance corpus. No viewer or editor app yet.
 | Path | Contents |
 |---|---|
 | [packages/core](packages/core) | `@limg/core`: TypeScript reader, writer, validator and hit testing (browser and Node) |
+| [packages/viewer](packages/viewer) | `@limg/viewer`: embeddable viewer (`LIMG.open`, `LIMG.render`, `LIMG.getLinks`) |
+| [apps/web](apps/web) | Web app: viewer (`view.html`), creator (`create.html`), embed demo; works offline after first visit |
 | [tools/limg_validate.py](tools/limg_validate.py) | Independent Python validator for `.limg` files |
 | [conformance/](conformance) | Conformance corpus: valid and invalid `.limg` files with expected error codes |
 | [samples/](samples) | Sample files: meeting poster, business card, park map, library with scenes |
@@ -33,8 +35,16 @@ conformance corpus. No viewer or editor app yet.
 ## Running the tests
 
 ```sh
-# TypeScript (Node 20+)
-cd packages/core && npm ci && npm test
+# TypeScript (Node 20+), from the repo root
+npm ci
+npm run typecheck && npm test
+
+# Browser tests (Playwright + Chromium; also needs Python + jsonschema)
+npx playwright install chromium
+npm run e2e
+
+# Run the web app locally
+npm run dev -w apps/web
 
 # Python (3.10+)
 pip install jsonschema

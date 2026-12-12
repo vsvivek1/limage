@@ -2,8 +2,11 @@
  * Manifest validation: JSON Schema (FORMAT_SCHEMA.json) plus the semantic
  * rules of SPECIFICATION.md §11 that a schema cannot express.
  */
-import { Ajv2020, type ErrorObject } from "ajv/dist/2020.js";
+import type { ErrorObject } from "ajv";
 import { FORMAT_SCHEMA } from "./format-schema.js";
+// Precompiled at build time (scripts/sync-schema.mjs): no eval at runtime,
+// so it runs under a strict Content-Security-Policy.
+import validateSchema from "./schema-validator.js";
 import { KNOWN_SHAPES, shapeExtent } from "./geometry.js";
 import type { Issue } from "./issues.js";
 import { DEFAULT_LIMITS, type Limits } from "./limits.js";
@@ -13,8 +16,6 @@ const EPS = 1e-6;
 const RFC3339 =
   /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])[Tt]([01]\d|2[0-3]):[0-5]\d:([0-5]\d|60)(\.\d+)?([Zz]|[+-]([01]\d|2[0-3]):[0-5]\d)$/;
 
-const ajv = new Ajv2020({ allErrors: true, strict: false, formats: { "date-time": RFC3339 } });
-const validateSchema = ajv.compile(FORMAT_SCHEMA as unknown as object);
 
 function schemaCode(e: ErrorObject): Issue["code"] {
   const path = e.instancePath;
@@ -69,6 +70,11 @@ export function validateManifest(manifest: unknown, limits: Limits = DEFAULT_LIM
   }
 
   const m = manifest as Manifest;
+  for (const k of ["created", "modified"] as const) {
+    const v = m.metadata?.[k];
+    if (v !== undefined && !RFC3339.test(v)) add("E011", `metadata.${k} is not an RFC 3339 date-time`, `/metadata/${k}`);
+  }
+  if (out.some((i) => i.code === "E011")) return out;
   const assets = new Map((m.assets ?? []).map((a) => [a.id, a]));
   if (assets.size !== (m.assets ?? []).length) add("E030", "duplicate asset id", "/assets");
 
