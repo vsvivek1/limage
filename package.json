@@ -1,0 +1,12 @@
+{
+  "name": "limg-monorepo",
+  "private": true,
+  "license": "Apache-2.0",
+  "workspaces": ["packages/core", "packages/viewer", "apps/web"],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "e2e": "npm run e2e -w apps/web"
+  }
+}

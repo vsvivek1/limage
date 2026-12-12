@@ -6,8 +6,8 @@ file. A file can also hold several linked images ("scenes"), for example a
 library floor plan → a shelf → a book's cover and details. Ordinary JPG/PNG viewers do **not** understand LIMG links; a LIMG
 viewer or one of the exports (SVG, HTML, PDF) is needed.
 
-**Status:** Milestone 1 — research and draft specification. No application
-code yet.
+**Status:** Milestone 3: web viewer, web creator and embeddable viewer
+(MVP, runs entirely in the browser). Not hosted yet and not production-ready.
 
 ## Documents
 
@@ -21,14 +21,39 @@ code yet.
 | [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) | Milestones 1–8, open questions |
 | [spec/examples/](spec/examples/) | Valid and invalid example manifests |
 
-## Checking the examples
+## Code
+
+| Path | Contents |
+|---|---|
+| [packages/core](packages/core) | `@limg/core`: TypeScript reader, writer, validator and hit testing (browser and Node) |
+| [packages/viewer](packages/viewer) | `@limg/viewer`: embeddable viewer (`LIMG.open`, `LIMG.render`, `LIMG.getLinks`) |
+| [apps/web](apps/web) | Web app: viewer (`view.html`), creator (`create.html`), embed demo; works offline after first visit |
+| [tools/limg_validate.py](tools/limg_validate.py) | Independent Python validator for `.limg` files |
+| [conformance/](conformance) | Conformance corpus: valid and invalid `.limg` files with expected error codes |
+| [samples/](samples) | Sample files: meeting poster, business card, park map, library with scenes |
+
+## Running the tests
 
 ```sh
+# TypeScript (Node 20+), from the repo root
+npm ci
+npm run typecheck && npm test
+
+# Browser tests (Playwright + Chromium; also needs Python + jsonschema)
+npx playwright install chromium
+npm run e2e
+
+# Run the web app locally
+npm run dev -w apps/web
+
+# Python (3.10+)
 pip install jsonschema
-python3 tools/check_manifest.py spec/examples/valid/*.json
 python3 -m unittest discover -s tools -p 'test_*.py'
+
+# Validate a file
+python3 tools/limg_validate.py samples/library-scenes.limg
 ```
 
 ## Licence
 
-To be decided in licence review (proposed: Apache-2.0).
+Apache-2.0. See [LICENSE](LICENSE).

@@ -1,0 +1,110 @@
+{
+  "invalid/E001-not-a-zip.limg": [
+    "E001"
+  ],
+  "invalid/E001-prefixed-data.limg": [
+    "E001"
+  ],
+  "invalid/E002-mimetype-compressed.limg": [
+    "E002"
+  ],
+  "invalid/E002-mimetype-extra-field.limg": [
+    "E002"
+  ],
+  "invalid/E002-mimetype-not-first.limg": [
+    "E002"
+  ],
+  "invalid/E002-mimetype-wrong-content.limg": [
+    "E002"
+  ],
+  "invalid/E003-manifest-not-second.limg": [
+    "E003"
+  ],
+  "invalid/E004-archive-comment.limg": [
+    "E004"
+  ],
+  "invalid/E004-data-descriptor.limg": [
+    "E004"
+  ],
+  "invalid/E004-directory-entry.limg": [
+    "E004"
+  ],
+  "invalid/E004-encrypted-flag.limg": [
+    "E004"
+  ],
+  "invalid/E004-local-central-mismatch.limg": [
+    "E004"
+  ],
+  "invalid/E004-overlapping-entries.limg": [
+    "E004"
+  ],
+  "invalid/E004-trailing-data.limg": [
+    "E004"
+  ],
+  "invalid/E004-unsupported-method.limg": [
+    "E004"
+  ],
+  "invalid/E004-zip64-extra.limg": [
+    "E004"
+  ],
+  "invalid/E005-absolute-name.limg": [
+    "E005"
+  ],
+  "invalid/E005-backslash-name.limg": [
+    "E005"
+  ],
+  "invalid/E005-case-duplicate.limg": [
+    "E005"
+  ],
+  "invalid/E005-path-traversal-name.limg": [
+    "E005"
+  ],
+  "invalid/E006-crc-mismatch.limg": [
+    "E006"
+  ],
+  "invalid/E007-zip-bomb-ratio.limg": [
+    "E007"
+  ],
+  "invalid/E010-bom.limg": [
+    "E010"
+  ],
+  "invalid/E010-duplicate-keys.limg": [
+    "E010"
+  ],
+  "invalid/E010-not-json.limg": [
+    "E010"
+  ],
+  "invalid/E011-missing-regions.limg": [
+    "E011"
+  ],
+  "invalid/E012-major-version-2.limg": [
+    "E012"
+  ],
+  "invalid/E020-missing-image.limg": [
+    "E020"
+  ],
+  "invalid/E021-hash-mismatch.limg": [
+    "E021"
+  ],
+  "invalid/E022-unreferenced-entry.limg": [
+    "E022"
+  ],
+  "invalid/E023-declared-png-is-jpeg.limg": [
+    "E023"
+  ],
+  "invalid/E024-wrong-dimensions.limg": [
+    "E024"
+  ],
+  "invalid/E034-goto-missing-scene.limg": [
+    "E034"
+  ],
+  "invalid/E040-javascript-url.limg": [
+    "E040"
+  ],
+  "valid/business-card.limg": [],
+  "valid/exif-orientation-warning.limg": [],
+  "valid/library-scenes.limg": [],
+  "valid/map-all-shapes.limg": [],
+  "valid/meeting-poster.limg": [],
+  "valid/meta-inf-unreferenced.limg": []
+}

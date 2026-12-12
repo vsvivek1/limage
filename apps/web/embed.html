@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'self'" />
+  <title>Embed a LIMG viewer</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+</head>
+<body class="page">
+  <header class="site-head"><a class="brand" href="./">LIMG</a><nav><a href="./view.html">Open</a><a href="./create.html">Create</a></nav></header>
+  <main class="home">
+    <h1>Embed LIMG on your website</h1>
+    <p>The viewer is one small JavaScript module with no other dependencies. It checks every file before showing it and never opens links without asking.</p>
+    <pre><code>&lt;div id="poster" style="height:420px"&gt;&lt;/div&gt;
+&lt;script type="module"&gt;
+  import { LIMG } from "./limg-viewer.js";
+  await LIMG.render(document.getElementById("poster"), "samples/meeting-poster.limg");
+  console.log(await LIMG.getLinks("samples/meeting-poster.limg"));
+&lt;/script&gt;</code></pre>
+    <h2>Live example</h2>
+    <div id="embed-demo" class="embed-demo"></div>
+    <h2>Links in this file</h2>
+    <ul id="embed-links"></ul>
+  </main>
+  <script type="module" src="./src/embed.ts"></script>
+</body>
+</html>
