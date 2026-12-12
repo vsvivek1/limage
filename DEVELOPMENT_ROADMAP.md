@@ -1,6 +1,6 @@
 # LIMG — Development Roadmap
 
-Status: Milestone 1 draft, revised for a web-first plan · Date: 2026-12-11
+Status: Milestone 1 done; Milestone 2 in review · Date: 2026-12-11
 
 ## Strategy: product first, format underneath
 
@@ -26,7 +26,7 @@ with real results, known gaps, and **owner approval before the next
 milestone starts**. Nothing is called "production-ready" until its tests
 pass in CI.
 
-## Milestone 1 — Research and specification (this PR)
+## Milestone 1 — Research and specification (done, PR 1)
 
 | Deliverable | Status |
 |---|---|
@@ -42,7 +42,10 @@ pass in CI.
 
 Exit criteria: owner reviews and answers the open questions below.
 
-## Milestone 2 — TypeScript core library
+## Milestone 2 — TypeScript core library (in review)
+
+Delivered in `packages/core` (`@limg/core`), `tools/limg_validate.py`,
+`conformance/` and `samples/`. See the PR for test results.
 
 - `@limg/core` (TypeScript, runs in browsers and Node): strict ZIP profile
   reader and writer, I-JSON parsing, schema and semantic validation, SHA-256
@@ -113,19 +116,15 @@ Exit criteria: owner reviews and answers the open questions below.
   macOS Intel and Apple Silicon, AppImage, DEB, web).
 - IANA media-type registration request once the spec is final.
 
-## Open questions for the owner (needed before Milestone 2)
+## Decisions (confirmed by the owner, 2026-12-12)
 
-1. **Coordinates 0–1** instead of the brief's 0–100? (Spec assumes 0–1.)
-2. **Region model:** `regions[]` with an `action` object instead of the
-   brief's `links[]` with a bare `url`, so info, media and scene areas fit.
-   OK?
-3. **Media type:** `application/vnd.limg` (as briefed) or
-   `application/vnd.limg+zip`?
-4. **Licence:** Apache-2.0 for code; Apache-2.0 or CC-BY-4.0 for spec text.
-5. **Milestone 2 language:** this plan now assumes **TypeScript first**
-   (for the web tools), with Dart later for the apps. OK?
-6. **Schema `$id` domain:** `limg.org` is a placeholder; the project needs a
-   domain or should use the GitHub URL.
+1. Coordinates 0–1.
+2. `regions[]` with an `action` object.
+3. Media type `application/vnd.limg`.
+4. Licence Apache-2.0.
+5. TypeScript first.
+
+Still open: the schema `$id` domain (`limg.org` is a placeholder).
 
 ## Risks
 

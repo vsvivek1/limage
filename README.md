@@ -6,8 +6,8 @@ file. A file can also hold several linked images ("scenes"), for example a
 library floor plan → a shelf → a book's cover and details. Ordinary JPG/PNG viewers do **not** understand LIMG links; a LIMG
 viewer or one of the exports (SVG, HTML, PDF) is needed.
 
-**Status:** Milestone 1 — research and draft specification. No application
-code yet.
+**Status:** Milestone 2: core library (TypeScript), Python validator and
+conformance corpus. No viewer or editor app yet.
 
 ## Documents
 
@@ -21,14 +21,29 @@ code yet.
 | [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) | Milestones 1–8, open questions |
 | [spec/examples/](spec/examples/) | Valid and invalid example manifests |
 
-## Checking the examples
+## Code
+
+| Path | Contents |
+|---|---|
+| [packages/core](packages/core) | `@limg/core`: TypeScript reader, writer, validator and hit testing (browser and Node) |
+| [tools/limg_validate.py](tools/limg_validate.py) | Independent Python validator for `.limg` files |
+| [conformance/](conformance) | Conformance corpus: valid and invalid `.limg` files with expected error codes |
+| [samples/](samples) | Sample files: meeting poster, business card, park map, library with scenes |
+
+## Running the tests
 
 ```sh
+# TypeScript (Node 20+)
+cd packages/core && npm ci && npm test
+
+# Python (3.10+)
 pip install jsonschema
-python3 tools/check_manifest.py spec/examples/valid/*.json
 python3 -m unittest discover -s tools -p 'test_*.py'
+
+# Validate a file
+python3 tools/limg_validate.py samples/library-scenes.limg
 ```
 
 ## Licence
 
-To be decided in licence review (proposed: Apache-2.0).
+Apache-2.0. See [LICENSE](LICENSE).

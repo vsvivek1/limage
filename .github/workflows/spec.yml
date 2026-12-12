@@ -1,9 +1,9 @@
-name: spec
+name: tests
 on:
   push:
   pull_request:
 jobs:
-  examples:
+  python:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -12,3 +12,21 @@ jobs:
           python-version: "3.12"
       - run: pip install "jsonschema>=4.18"
       - run: python -m unittest discover -s tools -p 'test_*.py' -v
+  typescript:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "jsonschema>=4.18"   # needed by the TS-vs-Python cross-check
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

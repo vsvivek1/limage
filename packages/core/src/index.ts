@@ -1,0 +1,11 @@
+export { readLimg, getLinks, sha256Hex, type LimgDocument, type ReadOptions, type ReadResult } from "./reader.js";
+export { writeLimg, LimgWriteError, type ManifestDraft, type WriteInput } from "./writer.js";
+export { validateManifest, checkActionUrl } from "./validate.js";
+export { hitTest, regionContains, shapeExtent, flattenPath, pointInPolygons, KNOWN_SHAPES } from "./geometry.js";
+export { readImageHeader, sniffMime, type ImageHeader } from "./image.js";
+export { parseStrictJson } from "./json.js";
+export { readStrictZip, writeStrictZip, type StrictZip, type ZipEntry, type ZipInput } from "./zip.js";
+export { DEFAULT_LIMITS, MIMETYPE, type Limits } from "./limits.js";
+export { isError, type Issue, type IssueCode } from "./issues.js";
+export { scenesOf } from "./model.js";
+export type * from "./model.js";

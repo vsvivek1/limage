@@ -1,0 +1,40 @@
+{
+  "name": "@limg/core",
+  "version": "0.1.0",
+  "description": "Reference TypeScript reader, writer and validator for the LIMG (Linked Image) format",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "sync-schema": "node scripts/sync-schema.mjs",
+    "build": "npm run sync-schema && tsc -p tsconfig.build.json",
+    "typecheck": "npm run sync-schema && tsc -p tsconfig.json --noEmit",
+    "test": "npm run sync-schema && vitest run",
+    "validate": "node dist/cli.js"
+  },
+  "bin": {
+    "limg-validate": "dist/cli.js"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "fflate": "^0.8.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -243,13 +243,13 @@ Define LIMG as a profile of SVG (or a single HTML file).
 | JSON Schema 2020-12 | Current draft, good validator support | Hand-written validation only |
 | SHA-256 | Universal, in every stdlib and WebCrypto | BLAKE3: faster, less ubiquitous |
 
-## 10. Open questions for the project owner
+## 10. Decisions (confirmed by the owner, 2026-12-12)
 
-1. Confirm normalised coordinates use the range **0–1** (the brief's example
-   used 0–100).
-2. Confirm the media type spelling: `application/vnd.limg` (as briefed) or
-   `application/vnd.limg+zip` (RFC 6839 structured suffix, which tells generic
-   tools it is a ZIP).
-3. Licence: Apache-2.0 for code; Apache-2.0 or CC-BY-4.0 for the spec text.
-4. Which reference implementation leads in Milestone 2: Dart (apps first) or
-   TypeScript (web first). The roadmap now assumes TypeScript first (web viewer and creator), Dart later for native apps.
+1. Normalised coordinates use the range **0–1**.
+2. Regions use `regions[]` with an `action` object (not `links[]` with a bare
+   `url`).
+3. Media type: `application/vnd.limg`.
+4. Licence: Apache-2.0 (code and, for now, the specification text).
+5. TypeScript leads (web viewer and creator first); a pure-Dart core follows
+   for native apps. A Python validator is kept as an independent second
+   implementation for conformance testing.
