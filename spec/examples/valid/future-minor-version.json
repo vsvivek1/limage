@@ -1,0 +1,57 @@
+{
+  "format": "LIMG",
+  "version": "1.3",
+  "lang": "en",
+  "image": {
+    "path": "image/original.jpg",
+    "mime": "image/jpeg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 482113,
+    "sha256": "9f2c0e6a5b1d3c4e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6",
+    "alt": "Poster for the quarterly team meeting"
+  },
+  "regions": [
+    {
+      "id": "meeting",
+      "title": "Join Meeting",
+      "tooltip": "Opens the meeting link",
+      "shape": "rectangle",
+      "coordinates": {
+        "x": 0.1,
+        "y": 0.8,
+        "width": 0.8,
+        "height": 0.12
+      },
+      "action": {
+        "type": "openUrl",
+        "url": "https://example.com/meeting"
+      }
+    },
+    {
+      "id": "star",
+      "title": "Future star shape",
+      "shape": "com.example.star",
+      "coordinates": {
+        "n": 5
+      },
+      "bounds": {
+        "x": 0.4,
+        "y": 0.1,
+        "width": 0.2,
+        "height": 0.2
+      },
+      "action": {
+        "type": "limg.media.play",
+        "assetId": "x"
+      }
+    }
+  ],
+  "someFutureField": {
+    "a": 1
+  },
+  "extensionsUsed": [
+    "limg.media",
+    "com.example.sparkle"
+  ]
+}
