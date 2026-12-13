@@ -1,6 +1,6 @@
 # LIMG — Development Roadmap
 
-Status: Milestones 1–2 done; Milestone 3 in review · Date: 2026-12-12
+Status: Milestones 1–3 done; Milestone 4 in review · Date: 2026-12-13
 
 ## Strategy: product first, format underneath
 
@@ -60,7 +60,7 @@ Delivered in `packages/core` (`@limg/core`), `tools/limg_validate.py`,
 - Tests: unit, round-trip (create → save → open → edit → save → reopen),
   hit-testing golden points, fuzzing smoke test. CI runs on every push.
 
-## Milestone 3 — Web viewer and web creator (MVP, in review)
+## Milestone 3 — Web viewer and web creator (MVP, done, PR 2)
 
 Delivered in `packages/viewer` (`@limg/viewer`) and `apps/web`. Tested with
 unit tests (happy-dom) and Playwright browser tests (desktop and phone
@@ -82,7 +82,11 @@ Safari/Firefox runs.
 - Everything runs in the browser. Files are not uploaded to any server.
 - Static hosting (e.g. GitHub Pages). No accounts in the MVP.
 
-## Milestone 4 — One-click exports (in the browser)
+## Milestone 4 — One-click exports (in the browser) (in review)
+
+Delivered in `packages/export` (`@limg/export`) and the web app's Export
+menu: HTML, PDF, QR picture (PNG), picture only, SVG, image-map HTML.
+Losses and tests: [docs/EXPORTS.md](docs/EXPORTS.md).
 
 - HTML (single offline file with a strict CSP), PDF with clickable areas
   (one page per scene), QR-code images (JPG/PNG with QR codes for chosen

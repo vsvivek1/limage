@@ -6,8 +6,9 @@ file. A file can also hold several linked images ("scenes"), for example a
 library floor plan → a shelf → a book's cover and details. Ordinary JPG/PNG viewers do **not** understand LIMG links; a LIMG
 viewer or one of the exports (SVG, HTML, PDF) is needed.
 
-**Status:** Milestone 3: web viewer, web creator and embeddable viewer
-(MVP, runs entirely in the browser). Not hosted yet and not production-ready.
+**Status:** Milestone 4: web viewer, web creator, embeddable viewer and
+exports (HTML, PDF, QR picture, SVG, image map), all in the browser. Not
+hosted yet and not production-ready.
 
 ## Documents
 
@@ -27,6 +28,7 @@ viewer or one of the exports (SVG, HTML, PDF) is needed.
 |---|---|
 | [packages/core](packages/core) | `@limg/core`: TypeScript reader, writer, validator and hit testing (browser and Node) |
 | [packages/viewer](packages/viewer) | `@limg/viewer`: embeddable viewer (`LIMG.open`, `LIMG.render`, `LIMG.getLinks`) |
+| [packages/export](packages/export) | `@limg/export`: HTML, PDF, QR picture, SVG, image-map exports ([docs/EXPORTS.md](docs/EXPORTS.md)) |
 | [apps/web](apps/web) | Web app: viewer (`view.html`), creator (`create.html`), embed demo; works offline after first visit |
 | [tools/limg_validate.py](tools/limg_validate.py) | Independent Python validator for `.limg` files |
 | [conformance/](conformance) | Conformance corpus: valid and invalid `.limg` files with expected error codes |
@@ -38,6 +40,8 @@ viewer or one of the exports (SVG, HTML, PDF) is needed.
 # TypeScript (Node 20+), from the repo root
 npm ci
 npm run typecheck && npm test
+
+# Export tests also need: pip install pypdf pillow; poppler-utils (pdftoppm)
 
 # Browser tests (Playwright + Chromium; also needs Python + jsonschema)
 npx playwright install chromium

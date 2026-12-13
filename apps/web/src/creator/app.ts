@@ -1,5 +1,6 @@
 import { readLimg, writeLimg, type Region } from "@limg/core";
 import { LimgViewer } from "@limg/viewer";
+import { exportMenu } from "../export-menu.js";
 import { EditorCanvas, type Tool } from "./canvas.js";
 import { importImage } from "./import.js";
 import { EditorModel } from "./model.js";
@@ -75,6 +76,14 @@ export function startCreator(root: HTMLElement): EditorModel {
     status.textContent = msg;
     status.dataset.kind = kind;
   };
+  const exportBtn = exportMenu(async () => {
+    const bytes = await build();
+    if (!bytes) return null;
+    const r = await readLimg(bytes);
+    if (!r.document) throw new Error(r.errors[0]?.message ?? "file is not valid");
+    return r.document;
+  }, () => model.currentSceneId, say);
+  bSave.after(exportBtn);
 
   function setTool(t: Tool) {
     canvas.setTool(t);
@@ -223,6 +232,7 @@ export function startCreator(root: HTMLElement): EditorModel {
     empty.hidden = has;
     canvas.el.hidden = !has;
     for (const b of [bPreview, bSave]) b.disabled = !has;
+    exportBtn.hidden = !has;
     bUndo.disabled = !model.canUndo;
     bRedo.disabled = !model.canRedo;
     if (document.activeElement !== titleInput) titleInput.value = model.title;

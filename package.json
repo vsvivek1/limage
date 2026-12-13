@@ -2,7 +2,12 @@
   "name": "limg-monorepo",
   "private": true,
   "license": "Apache-2.0",
-  "workspaces": ["packages/core", "packages/viewer", "apps/web"],
+  "workspaces": [
+    "packages/core",
+    "packages/viewer",
+    "packages/export",
+    "apps/web"
+  ],
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm test --workspaces --if-present",
