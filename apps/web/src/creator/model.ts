@@ -73,6 +73,41 @@ export function transformRegion(r: Region, from: Rect, to: Rect): Region {
   return out;
 }
 
+/**
+ * Exact extent of a path (normalised), from the curves' true extremes rather
+ * than a flattened approximation. Validators sample curves differently;
+ * exact bounds satisfy all of them.
+ */
+export function exactPathExtent(commands: PathCommand[]): Rect | null {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const add = (x: number, y: number) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); };
+  const inside = (t: number) => t > 0 && t < 1;
+  const quadT = (a: number, b: number, c: number) => { const d = a - 2 * b + c; return d === 0 ? [] : [(a - b) / d].filter(inside); };
+  const cubicT = (a: number, b: number, c: number, d: number) => {
+    const qa = -a + 3 * b - 3 * c + d, qb = 2 * (a - 2 * b + c), qc = b - a;
+    if (Math.abs(qa) < 1e-12) return qb === 0 ? [] : [-qc / qb].filter(inside);
+    const disc = qb * qb - 4 * qa * qc;
+    if (disc < 0) return [];
+    const r = Math.sqrt(disc);
+    return [(-qb + r) / (2 * qa), (-qb - r) / (2 * qa)].filter(inside);
+  };
+  let px = 0, py = 0;
+  for (const c of commands) {
+    const [op, ...v] = c as [string, ...number[]];
+    if (op === "M" || op === "L") { px = v[0]!; py = v[1]!; add(px, py); }
+    else if (op === "Q") {
+      const q = (a: number, b: number, cc: number, t: number) => (1 - t) ** 2 * a + 2 * (1 - t) * t * b + t * t * cc;
+      for (const t of [...quadT(px, v[0]!, v[2]!), ...quadT(py, v[1]!, v[3]!)]) add(q(px, v[0]!, v[2]!, t), q(py, v[1]!, v[3]!, t));
+      px = v[2]!; py = v[3]!; add(px, py);
+    } else if (op === "C") {
+      const cu = (a: number, b: number, cc: number, d: number, t: number) => { const u = 1 - t; return u ** 3 * a + 3 * u * u * t * b + 3 * u * t * t * cc + t ** 3 * d; };
+      for (const t of [...cubicT(px, v[0]!, v[2]!, v[4]!), ...cubicT(py, v[1]!, v[3]!, v[5]!)]) add(cu(px, v[0]!, v[2]!, v[4]!, t), cu(py, v[1]!, v[3]!, v[5]!, t));
+      px = v[4]!; py = v[5]!; add(px, py);
+    }
+  }
+  return Number.isFinite(x0) ? { x: x0, y: y0, width: x1 - x0, height: y1 - y0 } : null;
+}
+
 /** Fill in `bounds` for non-rectangles (required by the spec) and round numbers. */
 export function withBounds(r: Region, w: number, h: number): Region {
   const out = structuredClone(r);
@@ -80,7 +115,7 @@ export function withBounds(r: Region, w: number, h: number): Region {
     delete out.bounds;
     return out;
   }
-  const e = shapeExtent(r, w, h);
+  const e = r.shape === "path" ? exactPathExtent((r.coordinates as { commands: PathCommand[] }).commands) : shapeExtent(r, w, h);
   if (e) {
     // Round outward so the bounds always contain the shape.
     const x0 = Math.floor(e.x * 1e6) / 1e6, y0 = Math.floor(e.y * 1e6) / 1e6;
