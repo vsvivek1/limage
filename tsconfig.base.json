@@ -11,7 +11,8 @@
     "types": ["node"],
     "paths": {
       "@limg/core": ["./packages/core/src/index.ts"],
-      "@limg/viewer": ["./packages/viewer/src/index.ts"]
+      "@limg/viewer": ["./packages/viewer/src/index.ts"],
+      "@limg/export": ["./packages/export/src/index.ts"]
     }
   }
 }

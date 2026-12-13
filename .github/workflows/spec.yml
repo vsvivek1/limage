@@ -22,7 +22,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install "jsonschema>=4.18"   # TS-vs-Python cross-check and e2e save check
+      - run: pip install "jsonschema>=4.18" pypdf pillow   # Python cross-checks (validator, PDF export)
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils   # pdftoppm for PDF render checks
       - run: npm ci
       - run: npm run typecheck
       - run: npm test

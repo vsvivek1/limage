@@ -9,10 +9,11 @@
     "build": "vite build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "e2e": "vite build && node --test e2e/app.test.mjs"
+    "e2e": "vite build && node --test e2e/app.test.mjs e2e/export.test.mjs"
   },
   "dependencies": {
     "@limg/core": "0.1.0",
+    "@limg/export": "0.1.0",
     "@limg/viewer": "0.1.0"
   },
   "devDependencies": {

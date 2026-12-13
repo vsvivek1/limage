@@ -1,4 +1,5 @@
 import { LIMG, type LimgViewer } from "@limg/viewer";
+import { exportMenu } from "./export-menu.js";
 import "./pwa.js";
 
 const host = document.getElementById("viewer")!;
@@ -19,7 +20,19 @@ async function show(source: File | string, name: string) {
   } catch (e) {
     host.textContent = `Could not open ${name}: ${(e as Error).message}`;
   }
-  if (viewer) host.focus();
+  slot.replaceChildren();
+  if (viewer) {
+    const v = viewer;
+    slot.append(exportMenu(async () => v.doc, () => v.currentScene, say));
+    host.focus();
+  }
+}
+
+const slot = document.getElementById("export-slot")!;
+const statusEl = document.getElementById("status")!;
+function say(msg: string, kind?: "error") {
+  statusEl.textContent = msg;
+  statusEl.className = "view-status" + (kind ? " " + kind : "");
 }
 
 input.addEventListener("change", () => {

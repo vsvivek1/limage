@@ -104,3 +104,15 @@ dialog.preview[open] { display: flex; flex-direction: column; gap: 10px; }
   .panel { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); }
   .app-bar button { padding: 0 8px; }
 }
+
+/* Export menu */
+.export-menu { position: relative; }
+.export-menu > summary { list-style: none; cursor: pointer; user-select: none; }
+.export-menu > summary::-webkit-details-marker { display: none; }
+.export-menu > summary::after { content: " ▾"; }
+.export-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: min(320px, 90vw); display: grid; gap: 2px; padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgb(0 0 0 / .18); }
+.export-list button { display: grid; justify-content: start; justify-items: start; width: 100%; gap: 2px; text-align: left; border: 0; background: transparent; padding: 8px 10px; border-radius: 6px; }
+.export-list button:hover, .export-list button:focus-visible { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.export-list small { color: var(--muted, #6b7280); font-size: .82em; }
+.view-status { font-size: .9em; color: var(--muted, #6b7280); }
+.view-status.error { color: #b91c1c; }

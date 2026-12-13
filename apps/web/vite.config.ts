@@ -56,6 +56,7 @@ export default defineConfig({
     alias: {
       "@limg/core": r("../../packages/core/src/index.ts"),
       "@limg/viewer": r("../../packages/viewer/src/index.ts"),
+      "@limg/export": r("../../packages/export/src/index.ts"),
     },
   },
   build: {
