@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'self'" />
+  <title>LIMG — clickable images in one file</title>
+  <meta name="description" content="Make images with clickable areas, links and linked scenes. Free, works offline, nothing to install." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#2563eb" />
+</head>
+<body class="page">
+  <header class="site-head">
+    <a class="brand" href="./">LIMG</a>
+    <nav><a href="./view.html">Open</a><a href="./create.html">Create</a><a href="./embed.html">Embed</a></nav>
+  </header>
+  <main class="home">
+    <section class="hero">
+      <h1>Pictures you can click</h1>
+      <p>Add links, notes and linked pictures to any image. Share it as one <code>.limg</code> file.
+        Free, works offline, and your files never leave your device.</p>
+      <div class="row">
+        <a class="button primary" href="./create.html">Create a clickable image</a>
+        <a class="button" href="./view.html">Open a .limg file</a>
+      </div>
+    </section>
+    <section>
+      <h2>Try a sample</h2>
+      <ul class="samples">
+        <li><a href="./view.html?src=samples/meeting-poster.limg"><strong>Meeting poster</strong><span>A "Join meeting" button on a poster</span></a></li>
+        <li><a href="./view.html?src=samples/business-card.limg"><strong>Business card</strong><span>Call, email and website links</span></a></li>
+        <li><a href="./view.html?src=samples/map-all-shapes.limg"><strong>Park map</strong><span>Circles, polygons and curved areas</span></a></li>
+        <li><a href="./view.html?src=samples/library-scenes.limg"><strong>Library guide</strong><span>Floor plan → shelf → book, all in one file</span></a></li>
+      </ul>
+    </section>
+    <section class="note">
+      <p>LIMG is an open format. Ordinary photo apps show nothing clickable; open <code>.limg</code> files here or in any LIMG viewer.
+      <a href="https://github.com/vsvivek1/limage">Specification and source code</a> (Apache-2.0).</p>
+    </section>
+  </main>
+  <script type="module" src="./src/pwa.ts"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'self'" />
+  <title>Open a LIMG file</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+</head>
+<body class="page viewer-page">
+  <header class="site-head">
+    <a class="brand" href="./">LIMG</a>
+    <span class="file-name" id="file-name"></span>
+    <nav>
+      <label class="button" for="open-file">Open file</label>
+      <a class="button" id="edit-link" href="./create.html" hidden>Edit a copy</a>
+      <a href="./create.html">Create</a>
+    </nav>
+    <input type="file" id="open-file" accept=".limg,application/vnd.limg" hidden />
+  </header>
+  <main id="drop" class="viewer-main">
+    <div id="placeholder" class="empty">
+      <h2>Open a .limg file</h2>
+      <p>Choose a file or drop it here. It is checked for safety before it is shown, and it stays on your device.</p>
+      <label class="button primary" for="open-file">Choose file</label>
+    </div>
+    <div id="viewer" class="viewer-host" hidden></div>
+  </main>
+  <script type="module" src="./src/view.ts"></script>
+</body>
+</html>

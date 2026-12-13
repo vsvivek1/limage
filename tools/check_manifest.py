@@ -11,16 +11,19 @@ Exit code 0 if every file has no errors.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
-from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "FORMAT_SCHEMA.json").read_text(encoding="utf-8"))
-VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+VALIDATOR = Draft202012Validator(SCHEMA)  # formats are checked explicitly below
 KNOWN_SHAPES = {"rectangle", "circle", "ellipse", "polygon", "path"}
 EPS = 1e-6
+RFC3339 = re.compile(
+    r"^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])[Tt]([01]\d|2[0-3]):[0-5]\d:([0-5]\d|60)(\.\d+)?([Zz]|[+-]([01]\d|2[0-3]):[0-5]\d)$")
 
 
 class DuplicateKeyError(ValueError):
@@ -103,6 +106,13 @@ def check(manifest: dict) -> list[tuple[str, str]]:
     for err in schema_errors:
         out.append((_schema_code(err), f"/{'/'.join(map(str, err.absolute_path))}: {err.message[:160]}"))
     if schema_errors:
+        return out
+
+    for key in ("created", "modified"):
+        value = manifest.get("metadata", {}).get(key)
+        if value is not None and not RFC3339.match(value):
+            out.append(("E011", f"/metadata/{key}: not an RFC 3339 date-time"))
+    if out:
         return out
 
     assets = {a["id"]: a for a in manifest.get("assets", [])}

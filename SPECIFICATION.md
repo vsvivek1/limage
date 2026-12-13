@@ -565,8 +565,8 @@ meeting.limg
 ## 13. IANA considerations (draft)
 
 A vendor-tree registration for `application/vnd.limg` per RFC 6838 will be
-prepared once the format is stable. Open question: register
-`application/vnd.limg+zip` instead, using the RFC 6839 `+zip` suffix.
+prepared once the format is stable. (The `+zip` structured suffix was
+considered and not chosen.)
 
 ## References
 
