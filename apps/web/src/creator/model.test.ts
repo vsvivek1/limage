@@ -109,6 +109,21 @@ describe("helpers", () => {
     expect(cmds.at(-1)).toEqual(["Z"]);
   });
 
+  it("gives curved paths bounds from the exact curve, which the Python validator accepts", async () => {
+    const { execFileSync } = await import("node:child_process");
+    const { writeFileSync, mkdtempSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const m = fresh();
+    m.addRegion({ shape: "path", coordinates: { commands: [["M", 0.6, 0.6], ["Q", 0.7, 0.5, 0.8, 0.6], ["C", 0.85, 0.7, 0.75, 0.9, 0.7, 0.8], ["Z"]] } } as never);
+    m.updateRegion(m.selectedId!, { action: { type: "none" } } as never);
+    const b = m.toDraft().manifest.regions[0]!.bounds!;
+    expect(b.y).toBeLessThanOrEqual(0.55);
+    const out = resolve(mkdtempSync(resolve(tmpdir(), "limg-")), "c.limg");
+    const { manifest, files } = m.toDraft();
+    writeFileSync(out, await writeLimg({ manifest, files }));
+    expect(execFileSync("python3", ["-I", resolve(__dirname, "../../../../tools/limg_validate.py"), out], { encoding: "utf8" })).toContain(": valid");
+  });
+
   it("gives non-rectangles bounds that contain the shape", () => {
     const r = withBounds({ id: "a", title: "a", shape: "circle", coordinates: { cx: 0.5, cy: 0.5, r: 0.1 } } as never, 800, 600);
     const b = r.bounds!;

@@ -1,6 +1,6 @@
 # LIMG — Development Roadmap
 
-Status: Milestones 1–3 done; Milestone 4 in review · Date: 2026-12-13
+Status: Milestones 1–4 done; Mac app (Flutter) in review · Date: 2026-12-13
 
 ## Strategy: product first, format underneath
 
@@ -82,7 +82,7 @@ Safari/Firefox runs.
 - Everything runs in the browser. Files are not uploaded to any server.
 - Static hosting (e.g. GitHub Pages). No accounts in the MVP.
 
-## Milestone 4 — One-click exports (in the browser) (in review)
+## Milestone 4 — One-click exports (in the browser) (done, PR 3)
 
 Delivered in `packages/export` (`@limg/export`) and the web app's Export
 menu: HTML, PDF, QR picture (PNG), picture only, SVG, image-map HTML.
@@ -95,7 +95,22 @@ Losses and tests: [docs/EXPORTS.md](docs/EXPORTS.md).
 - Tests that every export keeps coordinates and link targets accurate;
   documented losses (e.g. curves become polygons in image maps).
 
-## Milestone 5 — Pilot with real users
+## Mac viewer + maker app (Flutter) (in review)
+
+Owner decision (2026-12-13): skip the pilot for now; build a desktop
+viewer-and-maker app, Mac first, in Flutter.
+
+- `packages/limg_dart` (`package:limg`): pure-Dart reader, writer, validator
+  and hit testing. Passes the same conformance corpus as TypeScript and
+  Python, and the shared hit-test golden grid (`conformance/hit-golden.json`).
+- `apps/limg_app`: macOS app. Open/view (zoom, back, hotspots, keyboard,
+  link confirmation), maker (rectangle, circle, ellipse, polygon, freehand,
+  move/resize, undo/redo, scenes, preview, save). Finder double-click opens
+  `.limg` files (UTI `org.limg.limg`).
+- Not yet in the app: exports, recent files, autosave, drag-and-drop.
+- The `.app` must be built on macOS (`flutter build macos`).
+
+## Milestone 5 — Pilot with real users (deferred by the owner)
 
 - Recruit 3–5 pilot groups: e.g. a school (interactive diagrams), a shop
   (catalogue or poster with buy links), a library (floor plan → shelf → book).

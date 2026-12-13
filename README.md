@@ -29,6 +29,8 @@ hosted yet and not production-ready.
 | [packages/core](packages/core) | `@limg/core`: TypeScript reader, writer, validator and hit testing (browser and Node) |
 | [packages/viewer](packages/viewer) | `@limg/viewer`: embeddable viewer (`LIMG.open`, `LIMG.render`, `LIMG.getLinks`) |
 | [packages/export](packages/export) | `@limg/export`: HTML, PDF, QR picture, SVG, image-map exports ([docs/EXPORTS.md](docs/EXPORTS.md)) |
+| [packages/limg_dart](packages/limg_dart) | `package:limg`: Dart reader, writer, validator and hit testing (same corpus) |
+| [apps/limg_app](apps/limg_app) | Mac app (Flutter): view and make `.limg` files |
 | [apps/web](apps/web) | Web app: viewer (`view.html`), creator (`create.html`), embed demo; works offline after first visit |
 | [tools/limg_validate.py](tools/limg_validate.py) | Independent Python validator for `.limg` files |
 | [conformance/](conformance) | Conformance corpus: valid and invalid `.limg` files with expected error codes |
@@ -53,6 +55,12 @@ npm run dev -w apps/web
 # Python (3.10+)
 pip install jsonschema
 python3 -m unittest discover -s tools -p 'test_*.py'
+
+# Dart core and Mac app (Flutter 3.50+)
+(cd packages/limg_dart && dart test)
+(cd apps/limg_app && flutter test)
+# Build the Mac app (on macOS only)
+(cd apps/limg_app && flutter build macos)
 
 # Validate a file
 python3 tools/limg_validate.py samples/library-scenes.limg
